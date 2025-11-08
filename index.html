@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شخصيتك - موقع تحليل الشخصية والأبراج</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #ffd700;
+            --accent-color: #2575fc;
+            --dark-color: #2d3748;
+            --light-color: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: var(--dark-color);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* تحسينات التجاوب */
+        .container {
+            max-width: 1200px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        
+        .section-padding {
+            padding: 60px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 40px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-padding {
+                padding: 30px 0;
+            }
+        }
+        
+        /* تأثيرات الزجاج */
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* الأزرار */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #ffb347 100%);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            color: var(--dark-color);
+        }
+        
+        .glass-button {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            padding: 8px 16px !important;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* القسم الرئيسي */
+        .hero-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            padding: 120px 0 80px;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        /* حاسبة البرج */
+        .zodiac-calculator {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* تصميم مخصص لاختيار التاريخ */
+        .date-picker-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .date-picker {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 1rem;
+            color: var(--dark-color);
+            transition: all 0.3s;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .date-picker:focus {
+            outline: none;
+            box-shadow: 0 5px 20px rgba(106, 17, 203, 0.3);
+            background: white;
+        }
+        
+        .date-picker-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        /* البطاقات */
+        .card-content {
+            padding: 25px;
+        }
+        
+        .zodiac-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* العناوين */
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            font-size: 2.2rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 2px;
+        }
+        
+        /* الاختبارات */
+        .test-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .test-option:hover {
+            background: #e9ecef;
+            border-color: var(--primary-color);
+        }
+        
+        .test-option.selected {
+            background: rgba(106, 17, 203, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        /* التوقعات */
+        .horoscope-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            height: 100%;
+        }
+        
+        .horoscope-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* التذييل */
+        .footer {
+            background: rgba(45, 55, 72, 0.9);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer h5 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        /* الشبكات الاجتماعية */
+        .social-share {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .facebook {
+            background: #3b5998;
+        }
+        
+        .twitter {
+            background: #1da1f2;
+        }
+        
+        .whatsapp {
+            background: #25d366;
+        }
+        
+        /* الإعلانات */
+        .ad-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .ad-horizontal {
+            width: 100%;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .ad-vertical {
+            width: 160px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+        
+        .ad-square {
+            width: 300px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+        
+        .ad-small {
+            width: 100%;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* تأثيرات الحركة */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(106, 17, 203, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -10px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        /* تحسينات التجاوب للهواتف */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+                border-radius: 0 0 30px 30px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 40px;
+            }
+            
+            .zodiac-calculator {
+                padding: 30px 20px;
+            }
+            
+            .btn-primary, .btn-gold, .glass-button {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+            
+            .zodiac-icon {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 80px 0 40px;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+                margin-bottom: 30px;
+            }
+            
+            .section-title:after {
+                width: 80px;
+                bottom: -12px;
+            }
+            
+            .zodiac-calculator {
+                padding: 25px 15px;
+                border-radius: 20px;
+            }
+            
+            .card-content {
+                padding: 15px;
+            }
+            
+            .date-picker {
+                padding: 12px 15px;
+            }
+            
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .ad-horizontal {
+                height: 90px;
+            }
+            
+            .ad-vertical {
+                width: 140px;
+                height: 280px;
+            }
+            
+            .ad-square {
+                width: 280px;
+                height: 230px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .btn-primary, .btn-gold, .glass-button {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* تحسينات إضافية للتجربة على الهواتف */
+        .mobile-optimized {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        .test-option, .btn, .nav-link {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* تحسينات لشريط التقدم */
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .progress-bar {
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="mobile-optimized">
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-star me-2"></i>شخصيتك
+            </a>
+            <button class="navbar-toggler glass-button border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tests">الاختبارات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#zodiac">الأبراج</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#horoscope">التوقعات</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- إعلان أعلى الصفحة -->
+    <div class="ad-container mt-5 pt-5">
+        <div class="ad-horizontal">
+            <!-- كود الإعلان الأفقي -->
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '1333b27d45848599574868956a16a6ee',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1333b27d45848599574868956a16a6ee/invoke.js"></script>
+        </div>
+    </div>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">اكتشف شخصيتك وبرجك</h1>
+            <p class="hero-subtitle">موقع متكامل لتحليل الشخصية، معرفة الأبراج، والتوقعات اليومية</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#tests" class="btn btn-gold btn-lg floating">ابدأ الاختبارات</a>
+                <a href="#zodiac" class="btn glass-button btn-lg">استكشف الأبراج</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- حاسبة البرج -->
+    <section class="zodiac-calculator">
+        <div class="container">
+            <h2 class="section-title">اكتشف برجك من تاريخ ميلادك</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div class="date-picker-container">
+                        <label for="birthDate" class="date-picker-label">تاريخ الميلاد</label>
+                        <input type="date" class="date-picker" id="birthDate">
+                    </div>
+                    <button class="btn btn-primary w-100 pulse" id="calculateZodiac">اكتشف برجك</button>
+                </div>
+            </div>
+            <div class="result-card glass-card mt-4 text-center" id="zodiacResult" style="display: none;">
+                <!-- سيتم ملؤها بالنتيجة -->
+            </div>
+        </div>
+    </section>
+
+    <!-- إعلان أسفل حاسبة البرج -->
+    <div class="ad-container">
+        <div class="ad-vertical">
+            <!-- كود الإعلان العمودي -->
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '1333b27d45848599574868956a16a6ee',
+                    'format' : 'iframe',
+                    'height' : 300,
+                    'width' : 160,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1333b27d45848599574868956a16a6ee/invoke.js"></script>
+        </div>
+    </div>
+
+    <!-- الاختبارات التفاعلية -->
+    <section id="tests" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">اختبارات تحليل الشخصية</h2>
+            <div class="row g-4" id="testsGrid">
+                <!-- سيتم ملؤها بالاختبارات -->
+            </div>
+            
+            <!-- إعلان بين الاختبارات -->
+            <div class="ad-container my-5">
+                <div class="ad-square">
+                    <!-- كود الإعلان المربع -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '1333b27d45848599574868956a16a6ee',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.highperformanceformat.com/1333b27d45848599574868956a16a6ee/invoke.js"></script>
+                </div>
+            </div>
+            
+            <!-- نموذج الاختبار التفاعلي -->
+            <div class="test-container mt-5" id="testContainer" style="display: none;">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <div class="glass-card">
+                            <div class="card-header bg-primary text-white p-4">
+                                <h4 id="testTitle" class="mb-0">عنوان الاختبار</h4>
+                                <div class="progress mt-3">
+                                    <div class="progress-bar" id="testProgress" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div id="testQuestions">
+                                    <!-- سيتم ملؤها بالأسئلة -->
+                                </div>
+                                <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                                    <button class="btn glass-button" id="prevQuestion" style="display: none;">السابق</button>
+                                    <button class="btn btn-primary" id="nextQuestion">التالي</button>
+                                    <button class="btn btn-success" id="submitTest" style="display: none;">احصل على النتيجة</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- نتيجة الاختبار -->
+            <div class="result-card glass-card mt-5 text-center" id="testResult" style="display: none;">
+                <!-- سيتم ملؤها بنتيجة الاختبار -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأبراج -->
+    <section id="zodiac" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">الأبراج الفلكية</h2>
+            <div class="row g-4" id="zodiacGrid">
+                <!-- سيتم ملؤها بالأبراج -->
+            </div>
+        </div>
+    </section>
+
+    <!-- إعلان أسفل الأبراج -->
+    <div class="ad-container">
+        <div class="ad-horizontal">
+            <!-- كود الإعلان الأفقي -->
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '1333b27d45848599574868956a16a6ee',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1333b27d45848599574868956a16a6ee/invoke.js"></script>
+        </div>
+    </div>
+
+    <!-- التوقعات اليومية -->
+    <section id="horoscope" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">توقعات الأبراج اليومية</h2>
+            <div class="row g-4" id="horoscopeGrid">
+                <!-- سيتم ملؤها بالتوقعات -->
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h5><i class="fas fa-star me-2"></i>شخصيتك</h5>
+                    <p class="mt-3">موقع متكامل لتحليل الشخصية ومعرفة الأبراج والتوقعات اليومية.</p>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#tests">الاختبارات</a></li>
+                        <li><a href="#zodiac">الأبراج</a></li>
+                        <li><a href="#horoscope">التوقعات</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h5>تابعنا</h5>
+                    <div class="social-share">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <!-- إعلان صغير في التذييل -->
+            <div class="ad-container">
+                <div class="ad-small">
+                    <!-- كود الإعلان الصغير -->
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '1333b27d45848599574868956a16a6ee',
+                            'format' : 'iframe',
+                            'height' : 50,
+                            'width' : 320,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.highperformanceformat.com/1333b27d45848599574868956a16a6ee/invoke.js"></script>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>© 2023 شخصيتك. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // بيانات الأبراج
+        const zodiacData = [
+            {
+                id: 1,
+                name: "برج الحمل",
+                dates: "مارس 21 - أبريل 19",
+                element: "ناري",
+                planet: "المريخ",
+                strengths: ["شجاع", "متفائل", "صادق", "طموح"],
+                weaknesses: ["متسرع", "عنيد", "عدواني"],
+                compatibility: ["الجوزاء", "الأسد", "القوس"],
+                description: "قائد بالفطرة يحب التحديات والمغامرات، يتمتع بطاقة عالية وروح تنافسية قوية.",
+                icon: "♈"
+            },
+            {
+                id: 2,
+                name: "برج الثور",
+                dates: "أبريل 20 - مايو 20",
+                element: "ترابي",
+                planet: "الزهرة",
+                strengths: ["صبور", "عملي", "مخلص", "مسؤول"],
+                weaknesses: ["عنيد", "متشبث", "مقاوم للتغيير"],
+                compatibility: ["العذراء", "الجدي", "الثور"],
+                description: "يتمتع بشخصية مستقرة وثابتة، يحب الجمال والرفاهية ويبحث عن الأمان في الحياة.",
+                icon: "♉"
+            },
+            {
+                id: 3,
+                name: "برج الجوزاء",
+                dates: "مايو 21 - يونيو 20",
+                element: "هوائي",
+                planet: "عطارد",
+                strengths: ["مرن", "فضولي", "اجتماعي", "ماهر في التواصل"],
+                weaknesses: ["متردد", "غير منظم", "قليل الصبر"],
+                compatibility: ["الميزان", "الدلو", "الحمل"],
+                description: "شخصية مرحة ومليئة بالحيوية، يحب التعلم والتواصل مع الآخرين.",
+                icon: "♊"
+            },
+            {
+                id: 4,
+                name: "برج السرطان",
+                dates: "يونيو 21 - يوليو 22",
+                element: "مائي",
+                planet: "القمر",
+                strengths: ["عاطفي", "حدسي", "مخلص", "حساس"],
+                weaknesses: ["مزاجي", "متشائم", "متشبث بالماضي"],
+                compatibility: ["العقرب", "الحوت", "الثور"],
+                description: "شخصية عاطفية وحساسة، يهتم بالأسرة والمنزل ويبحث عن الأمان العاطفي.",
+                icon: "♋"
+            },
+            {
+                id: 5,
+                name: "برج الأسد",
+                dates: "يوليو 23 - أغسطس 22",
+                element: "ناري",
+                planet: "الشمس",
+                strengths: ["خلاق", "شجاع", "كرم", "مرح"],
+                weaknesses: ["متكبر", "مسيطر", "غير صبور"],
+                compatibility: ["القوس", "الحمل", "الجوزاء"],
+                description: "قائد بالفطرة يحب الظهور والاهتمام، يتمتع بشخصية كاريزمية وجذابة.",
+                icon: "♌"
+            },
+            {
+                id: 6,
+                name: "برج العذراء",
+                dates: "أغسطس 23 - سبتمبر 22",
+                element: "ترابي",
+                planet: "عطارد",
+                strengths: ["منظم", "مخلص", "عملي", "ذكي"],
+                weaknesses: ["قلق", "ناقد", "خجول"],
+                compatibility: ["الجدي", "الثور", "السرطان"],
+                description: "شخصية عملية ومنظمة، يهتم بالتفاصيل ويسعى للكمال في كل شيء.",
+                icon: "♍"
+            },
+            {
+                id: 7,
+                name: "برج الميزان",
+                dates: "سبتمبر 23 - أكتوبر 22",
+                element: "هوائي",
+                planet: "الزهرة",
+                strengths: ["دبلوماسي", "اجتماعي", "منصف", "رومانسي"],
+                weaknesses: ["غير حاسم", "يتجنب المواجهات", "غير عملي"],
+                compatibility: ["الجوزاء", "الدلو", "الأسد"],
+                description: "شخصية محبة للانسجام والجمال، يسعى دائماً للتوازن والعدالة في الحياة.",
+                icon: "♎"
+            },
+            {
+                id: 8,
+                name: "برج العقرب",
+                dates: "أكتوبر 23 - نوفمبر 21",
+                element: "مائي",
+                planet: "بلوتو",
+                strengths: ["عاطفي", "شجاع", "مخلص", "صادق"],
+                weaknesses: ["غيور", "سري", "عنيد"],
+                compatibility: ["الحوت", "السرطان", "العذراء"],
+                description: "شخصية قوية وعاطفية، يتمتع بعمق في التفكير وقدرة على التحليل.",
+                icon: "♏"
+            },
+            {
+                id: 9,
+                name: "برج القوس",
+                dates: "نوفمبر 22 - ديسمبر 21",
+                element: "ناري",
+                planet: "المشتري",
+                strengths: ["متفائل", "صريح", "مغامر", "مرح"],
+                weaknesses: ["غير صبور", "غير مسؤول", "متهور"],
+                compatibility: ["الحمل", "الأسد", "الميزان"],
+                description: "شخصية محبة للمغامرة والسفر، يتمتع بروح حرة ومتفائلة تجاه الحياة.",
+                icon: "♐"
+            },
+            {
+                id: 10,
+                name: "برج الجدي",
+                dates: "ديسمبر 22 - يناير 19",
+                element: "ترابي",
+                planet: "زحل",
+                strengths: ["مسؤول", "منضبط", "صبور", "طموح"],
+                weaknesses: ["متشائم", "متشدد", "خجول"],
+                compatibility: ["الثور", "العذراء", "العقرب"],
+                description: "شخصية طموحة وجادة، يسعى لتحقيق النجاح من خلال العمل الجاد والمسؤولية.",
+                icon: "♑"
+            },
+            {
+                id: 11,
+                name: "برج الدلو",
+                dates: "يناير 20 - فبراير 18",
+                element: "هوائي",
+                planet: "أورانوس",
+                strengths: ["مبتكر", "إنساني", "مخلص", "مستقل"],
+                weaknesses: ["غير عاطفي", "عنيد", "غير واقعي"],
+                compatibility: ["الجوزاء", "الميزان", "القوس"],
+                description: "شخصية مستقلة ومبتكرة، يحب الحرية ويسعى لتطوير المجتمع والعالم.",
+                icon: "♒"
+            },
+            {
+                id: 12,
+                name: "برج الحوت",
+                dates: "فبراير 19 - مارس 20",
+                element: "مائي",
+                planet: "نبتون",
+                strengths: ["عاطفي", "حدسي", "فني", "لطيف"],
+                weaknesses: ["هش عاطفياً", "غير واقعي", "خجول"],
+                compatibility: ["السرطان", "العقرب", "الجدي"],
+                description: "شخصية حساسة وعاطفية، يتمتع بخيال واسع وحدس قوي تجاه الآخرين.",
+                icon: "♓"
+            }
+        ];
+
+        // بيانات الاختبارات
+        const testsData = [
+            {
+                id: 1,
+                title: "اختبار تحليل الشخصية",
+                description: "اكتشف نقاط قوتك وضعفك من خلال هذا الاختبار الشامل",
+                icon: "fas fa-brain",
+                questions: [
+                    {
+                        question: "كيف تتعامل مع التحديات الجديدة؟",
+                        options: [
+                            { text: "أواجهها بشجاعة وحماس", score: 3 },
+                            { text: "أخطط بعناية قبل التصرف", score: 2 },
+                            { text: "أشعر بالقلق وأتجنبها إن أمكن", score: 1 },
+                            { text: "أطلب المساعدة من الآخرين", score: 2 }
+                        ]
+                    },
+                    {
+                        question: "ما هو دورك في فريق العمل؟",
+                        options: [
+                            { text: "القائد الذي يوجه الفريق", score: 3 },
+                            { text: "المخطط والمنظم", score: 2 },
+                            { text: "المبدع صاحب الأفكار", score: 2 },
+                            { text: "الداعم للآخرين", score: 1 }
+                        ]
+                    },
+                    {
+                        question: "كيف تقضي وقت فراغك؟",
+                        options: [
+                            { text: "ممارسة الرياضة والنشاطات الخارجية", score: 3 },
+                            { text: "القراءة والتعلم", score: 2 },
+                            { text: "التواصل مع الأصدقاء والعائلة", score: 2 },
+                            { text: "الاسترخاء والتفكير", score: 1 }
+                        ]
+                    },
+                    {
+                        question: "ما هو أهم شيء في حياتك؟",
+                        options: [
+                            { text: "النجاح والتميز", score: 3 },
+                            { text: "الاستقرار والأمان", score: 2 },
+                            { text: "العلاقات الاجتماعية", score: 2 },
+                            { text: "التطور الشخصي والروحي", score: 1 }
+                        ]
+                    }
+                ],
+                results: [
+                    { range: [10, 12], title: "شخصية قيادية", description: "أنت شخص طموح وواثق من نفسك، تحب التحديات وقيادة الآخرين." },
+                    { range: [7, 9], title: "شخصية متوازنة", description: "أنت شخص عملي ومنظم، تتعامل مع الأمور بحكمة وتوازن." },
+                    { range: [4, 6], title: "شخصية اجتماعية", description: "أنت شخص ودود ومتعاطف، تهتم بالعلاقات الاجتماعية والعائلية." }
+                ]
+            },
+            {
+                id: 2,
+                title: "اختبار التوافق العاطفي",
+                description: "اكتشف نمط علاقاتك العاطفية وما تبحث عنه في شريك الحياة",
+                icon: "fas fa-heart",
+                questions: [
+                    {
+                        question: "ما هي الصفة الأهم في شريك الحياة؟",
+                        options: [
+                            { text: "الطموح والنجاح", score: 3 },
+                            { text: "الإخلاص والوفاء", score: 2 },
+                            { text: "الذكاء والثقافة", score: 2 },
+                            { text: "الحساسية والرومانسية", score: 1 }
+                        ]
+                    },
+                    {
+                        question: "كيف تتعامل مع الخلافات في العلاقة؟",
+                        options: [
+                            { text: "أواجه المشكلة مباشرة", score: 3 },
+                            { text: "أحاول التفاهم والحوار", score: 2 },
+                            { text: "أحتاج وقتاً للتفكير", score: 1 },
+                            { text: "أتجنب النقاشات الحادة", score: 1 }
+                        ]
+                    }
+                ],
+                results: [
+                    { range: [5, 6], title: "شريك طموح", description: "تبحث عن شريك طموح وناجح، وتقدّر الاستقلالية في العلاقة." },
+                    { range: [3, 4], title: "شريك مخلص", description: "تبحث عن شريك مخلص ووفي، وتقدّر الاستقرار في العلاقة." },
+                    { range: [2, 2], title: "شريك رومانسي", description: "تبحث عن شريك حساس ورومانسي، وتقدّر المشاعر في العلاقة." }
+                ]
+            },
+            {
+                id: 3,
+                title: "اختبار نمط التفكير",
+                description: "اكتشف الطريقة التي تفكر بها وتحلل الأمور من حولك",
+                icon: "fas fa-lightbulb",
+                questions: [
+                    {
+                        question: "كيف تتخذ القرارات المهمة؟",
+                        options: [
+                            { text: "بناءً على الحقائق والمنطق", score: 3 },
+                            { text: "بناءً على المشاعر والحدس", score: 1 },
+                            { text: "بعد استشارة الآخرين", score: 2 },
+                            { text: "بعد التفكير العميق", score: 2 }
+                        ]
+                    },
+                    {
+                        question: "ما هو مصدر إلهامك الرئيسي؟",
+                        options: [
+                            { text: "النجاحات والإنجازات", score: 3 },
+                            { text: "العلاقات والتجارب الإنسانية", score: 1 },
+                            { text: "المعرفة والاكتشافات", score: 2 },
+                            { text: "الجمال والفنون", score: 1 }
+                        ]
+                    }
+                ],
+                results: [
+                    { range: [5, 6], title: "مفكر تحليلي", description: "تفكيرك منطقي وتحليلي، تعتمد على الحقائق والبيانات في اتخاذ القرارات." },
+                    { range: [3, 4], title: "مفكر متوازن", description: "تفكيرك متوازن، تجمع بين المنطق والمشاعر في تحليل الأمور." },
+                    { range: [2, 2], title: "مفكر حدسي", description: "تفكيرك حدسي وعاطفي، تعتمد على المشاعر والتجارب في اتخاذ القرارات." }
+                ]
+            },
+            {
+                id: 4,
+                title: "اختبار الإبداع",
+                description: "اكتشف مستوى إبداعك وطرق تعزيزه وتطويره",
+                icon: "fas fa-palette",
+                questions: [
+                    {
+                        question: "كيف تتعامل مع المشكلات المعقدة؟",
+                        options: [
+                            { text: "أبحث عن حلول غير تقليدية", score: 3 },
+                            { text: "أحلل المشكلة خطوة بخطوة", score: 2 },
+                            { text: "أستشير الآخرين للحصول على آراء مختلفة", score: 2 },
+                            { text: "أعتمد على خبراتي السابقة", score: 1 }
+                        ]
+                    },
+                    {
+                        question: "ما هو موقفك من التغيير؟",
+                        options: [
+                            { text: "أستمتع بالتغيير وأبحث عنه", score: 3 },
+                            { text: "أتقبل التغيير عندما يكون ضرورياً", score: 2 },
+                            { text: "أفضل الاستقرار والروتين", score: 1 },
+                            { text: "أخاف من التغيير وأتجنبه", score: 1 }
+                        ]
+                    }
+                ],
+                results: [
+                    { range: [5, 6], title: "مبدع متميز", description: "تمتلك قدرة إبداعية عالية، وتحب التغيير والتفكير خارج الصندوق." },
+                    { range: [3, 4], title: "مبدع عملي", description: "تمتلك إبداعاً عملياً، وتجمع بين الإبداع والواقعية في حل المشكلات." },
+                    { range: [2, 2], title: "مبدع تقليدي", description: "تمتلك إبداعاً ضمن الأطر التقليدية، وتفضل الاستقرار والروتين." }
+                ]
+            },
+            {
+                id: 5,
+                title: "اختبار الذكاء العاطفي",
+                description: "اكتشف مستوى ذكائك العاطفي وقدرتك على فهم مشاعرك ومشاعر الآخرين",
+                icon: "fas fa-hand-holding-heart",
+                questions: [
+                    {
+                        question: "كيف تتعامل مع مشاعر الغضب؟",
+                        options: [
+                            { text: "أتحكم بمشاعري وأتعامل بهدوء", score: 3 },
+                            { text: "أعبر عن غضبي بطريقة محترمة", score: 2 },
+                            { text: "أحتاج لوقت للتهدئة", score: 2 },
+                            { text: "أنفجر غاضباً ثم أندم", score: 1 }
+                        ]
+                    },
+                    {
+                        question: "كيف تتعامل مع شخص حزين؟",
+                        options: [
+                            { text: "أستمع له وأتعاطف معه", score: 3 },
+                            { text: "أحاول إسعاده ورفع معنوياته", score: 2 },
+                            { text: "أقدم له النصائح والحلول", score: 2 },
+                            { text: "أشعر بالإحراج وأتجنبه", score: 1 }
+                        ]
+                    }
+                ],
+                results: [
+                    { range: [5, 6], title: "ذكاء عاطفي عالي", description: "تمتلك قدرة عالية على فهم وإدارة مشاعرك ومشاعر الآخرين." },
+                    { range: [3, 4], title: "ذكاء عاطفي متوسط", description: "تمتلك قدرة جيدة على التعامل مع المشاعر، ولكن يمكنك تطويرها أكثر." },
+                    { range: [2, 2], title: "ذكاء عاطفي محدود", description: "تواجه صعوبة في فهم وإدارة المشاعر، تحتاج للعمل على تطوير هذه المهارة." }
+                ]
+            }
+        ];
+
+        // بيانات التوقعات اليومية
+        const horoscopeData = [
+            { sign: "الحمل", prediction: "يوم ممتاز لبدء مشاريع جديدة، طاقتك الإيجابية ستجذب الفرص." },
+            { sign: "الثور", prediction: "ركز على الاستقرار المالي، تجنب المخاطرة في الاستثمارات اليوم." },
+            { sign: "الجوزاء", prediction: "يوم اجتماعي مميز، ستحظى بفرص للتواصل مع أشخاص مؤثرين." },
+            { sign: "السرطان", prediction: "استمع لحدسك اليوم، سيقودك إلى قرارات صائبة في العلاقات." },
+            { sign: "الأسد", prediction: "يومك مشرق ومليء بالإنجازات، ثقتك بنفسك في أعلى مستوياتها." },
+            { sign: "العذراء", prediction: "ركز على التفاصيل الصغيرة، ستحقق نتائج مذهلة في عملك." },
+            { sign: "الميزان", prediction: "يوم مثالي لحل النزاعات، ستتمكن من تحقيق التوازن في علاقاتك." },
+            { sign: "العقرب", prediction: "تحلى بالشفافية اليوم، الصراحة ستفتح أمامك أبواباً جديدة." },
+            { sign: "القوس", prediction: "مغامرة جديدة تنتظرك، انفتح على تجارب غير متوقعة." },
+            { sign: "الجدي", prediction: "التخطيط طويل المدى سيفتح أمامك فرصاً استثنائية." },
+            { sign: "الدلو", prediction: "أفكارك المبتكرة ستلهم الآخرين، شاركها بثقة." },
+            { sign: "الحوت", prediction: "استمع لإبداعك الداخلي، سيقودك إلى حلول سحرية للمشكلات." }
+        ];
+
+        // تهيئة الصفحة عند التحميل
+        $(document).ready(function() {
+            // عرض الأبراج
+            displayZodiacs();
+            
+            // عرض الاختبارات
+            displayTests();
+            
+            // عرض التوقعات
+            displayHoroscope();
+            
+            // إضافة حدث لحاسبة البرج
+            $('#calculateZodiac').click(calculateZodiac);
+            
+            // إضافة أحداث للاختبارات
+            $('#nextQuestion').click(nextQuestion);
+            $('#prevQuestion').click(prevQuestion);
+            $('#submitTest').click(submitTest);
+            
+            // تحسين التنقل الناعم
+            $('a[href^="#"]').on('click', function(e) {
+                e.preventDefault();
+                const target = this.hash;
+                const $target = $(target);
+                
+                $('html, body').animate({
+                    'scrollTop': $target.offset().top - 70
+                }, 800, 'swing');
+            });
+        });
+
+        // دالة عرض الأبراج
+        function displayZodiacs() {
+            let html = '';
+            zodiacData.forEach(zodiac => {
+                html += `
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="glass-card">
+                        <div class="card-content text-center">
+                            <div class="zodiac-icon">${zodiac.icon}</div>
+                            <h4 class="card-title">${zodiac.name}</h4>
+                            <p class="text-muted">${zodiac.dates}</p>
+                            <p><strong>العنصر:</strong> ${zodiac.element}</p>
+                            <p><strong>الكوكب:</strong> ${zodiac.planet}</p>
+                            <p><strong>نقاط القوة:</strong> ${zodiac.strengths.join('، ')}</p>
+                            <p><strong>نقاط الضعف:</strong> ${zodiac.weaknesses.join('، ')}</p>
+                            <p><strong>التوافق:</strong> ${zodiac.compatibility.join('، ')}</p>
+                            <p class="card-text mt-3">${zodiac.description}</p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            $('#zodiacGrid').html(html);
+        }
+
+        // دالة عرض الاختبارات
+        function displayTests() {
+            let html = '';
+            testsData.forEach(test => {
+                html += `
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="glass-card">
+                        <div class="card-content">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="${test.icon} fa-2x text-primary me-3"></i>
+                                <h5 class="card-title mb-0">${test.title}</h5>
+                            </div>
+                            <p class="card-text">${test.description}</p>
+                            <button class="btn btn-primary w-100 start-test" data-test-id="${test.id}">ابدأ الاختبار</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            $('#testsGrid').html(html);
+            
+            // إضافة حدث لبدء الاختبار
+            $('.start-test').click(function() {
+                const testId = $(this).data('test-id');
+                startTest(testId);
+            });
+        }
+
+        // دالة عرض التوقعات
+        function displayHoroscope() {
+            let html = '';
+            horoscopeData.forEach(horoscope => {
+                html += `
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="horoscope-card">
+                        <h5 class="card-title">${horoscope.sign}</h5>
+                        <p class="card-text">${horoscope.prediction}</p>
+                    </div>
+                </div>
+                `;
+            });
+            $('#horoscopeGrid').html(html);
+        }
+
+        // دالة حساب البرج من تاريخ الميلاد
+        function calculateZodiac() {
+            const birthDate = new Date($('#birthDate').val());
+            if (!birthDate.getTime()) {
+                alert('يرجى إدخال تاريخ ميلاد صحيح');
+                return;
+            }
+            
+            const month = birthDate.getMonth() + 1;
+            const day = birthDate.getDate();
+            
+            let zodiac = '';
+            let zodiacInfo = null;
+            
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) {
+                zodiac = "الحمل";
+                zodiacInfo = zodiacData[0];
+            } else if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) {
+                zodiac = "الثور";
+                zodiacInfo = zodiacData[1];
+            } else if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) {
+                zodiac = "الجوزاء";
+                zodiacInfo = zodiacData[2];
+            } else if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) {
+                zodiac = "السرطان";
+                zodiacInfo = zodiacData[3];
+            } else if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) {
+                zodiac = "الأسد";
+                zodiacInfo = zodiacData[4];
+            } else if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) {
+                zodiac = "العذراء";
+                zodiacInfo = zodiacData[5];
+            } else if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) {
+                zodiac = "الميزان";
+                zodiacInfo = zodiacData[6];
+            } else if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) {
+                zodiac = "العقرب";
+                zodiacInfo = zodiacData[7];
+            } else if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) {
+                zodiac = "القوس";
+                zodiacInfo = zodiacData[8];
+            } else if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) {
+                zodiac = "الجدي";
+                zodiacInfo = zodiacData[9];
+            } else if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) {
+                zodiac = "الدلو";
+                zodiacInfo = zodiacData[10];
+            } else if ((month === 2 && day >= 19) || (month === 3 && day <= 20)) {
+                zodiac = "الحوت";
+                zodiacInfo = zodiacData[11];
+            }
+            
+            if (zodiacInfo) {
+                const resultHtml = `
+                    <div class="card-content">
+                        <div class="zodiac-icon">${zodiacInfo.icon}</div>
+                        <h3>برجك هو: ${zodiacInfo.name}</h3>
+                        <p class="lead">${zodiacInfo.dates}</p>
+                        <p><strong>العنصر:</strong> ${zodiacInfo.element}</p>
+                        <p><strong>الكوكب:</strong> ${zodiacInfo.planet}</p>
+                        <p><strong>نقاط القوة:</strong> ${zodiacInfo.strengths.join('، ')}</p>
+                        <p><strong>نقاط الضعف:</strong> ${zodiacInfo.weaknesses.join('، ')}</p>
+                        <p><strong>التوافق:</strong> ${zodiacInfo.compatibility.join('، ')}</p>
+                        <p class="mt-3">${zodiacInfo.description}</p>
+                        <div class="social-share justify-content-center mt-4">
+                            <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                `;
+                $('#zodiacResult').html(resultHtml).show();
+                
+                // حفظ النتيجة في localStorage
+                const results = JSON.parse(localStorage.getItem('zodiacResults') || '[]');
+                results.push({
+                    date: new Date().toLocaleDateString('ar-EG'),
+                    zodiac: zodiacInfo.name,
+                    birthDate: $('#birthDate').val()
+                });
+                localStorage.setItem('zodiacResults', JSON.stringify(results));
+                
+                // التمرير إلى النتيجة
+                $('html, body').animate({
+                    scrollTop: $('#zodiacResult').offset().top - 70
+                }, 800);
+            }
+        }
+
+        // متغيرات الاختبار الحالي
+        let currentTest = null;
+        let currentQuestionIndex = 0;
+        let testAnswers = [];
+
+        // دالة بدء الاختبار
+        function startTest(testId) {
+            currentTest = testsData.find(test => test.id === testId);
+            currentQuestionIndex = 0;
+            testAnswers = [];
+            
+            $('#testTitle').text(currentTest.title);
+            $('#testsGrid').hide();
+            $('#testContainer').show();
+            $('#testResult').hide();
+            
+            displayQuestion();
+            updateProgress();
+            
+            // التمرير إلى الاختبار
+            $('html, body').animate({
+                scrollTop: $('#testContainer').offset().top - 70
+            }, 800);
+        }
+
+        // دالة عرض السؤال الحالي
+        function displayQuestion() {
+            const question = currentTest.questions[currentQuestionIndex];
+            let optionsHtml = '';
+            
+            question.options.forEach((option, index) => {
+                const isSelected = testAnswers[currentQuestionIndex] === index;
+                optionsHtml += `
+                <div class="test-option ${isSelected ? 'selected' : ''}" data-option-index="${index}">
+                    ${option.text}
+                </div>
+                `;
+            });
+            
+            const questionsHtml = `
+                <div class="test-question mb-4">${question.question}</div>
+                <div class="test-options">${optionsHtml}</div>
+            `;
+            
+            $('#testQuestions').html(questionsHtml);
+            
+            // إضافة حدث لاختيار الإجابة
+            $('.test-option').click(function() {
+                const optionIndex = $(this).data('option-index');
+                testAnswers[currentQuestionIndex] = optionIndex;
+                $('.test-option').removeClass('selected');
+                $(this).addClass('selected');
+            });
+            
+            // تحديث أزرار التنقل
+            $('#prevQuestion').toggle(currentQuestionIndex > 0);
+            $('#nextQuestion').toggle(currentQuestionIndex < currentTest.questions.length - 1);
+            $('#submitTest').toggle(currentQuestionIndex === currentTest.questions.length - 1);
+        }
+
+        // دالة تحديث شريط التقدم
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / currentTest.questions.length) * 100;
+            $('#testProgress').css('width', `${progress}%`);
+        }
+
+        // دالة الانتقال للسؤال التالي
+        function nextQuestion() {
+            if (currentQuestionIndex < currentTest.questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+                updateProgress();
+            }
+        }
+
+        // دالة الانتقال للسؤال السابق
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+                updateProgress();
+            }
+        }
+
+        // دالة تقديم الاختبار
+        function submitTest() {
+            // حساب النتيجة
+            let totalScore = 0;
+            currentTest.questions.forEach((question, index) => {
+                const answerIndex = testAnswers[index];
+                if (answerIndex !== undefined) {
+                    totalScore += question.options[answerIndex].score;
+                }
+            });
+            
+            // العثور على النتيجة المناسبة
+            let result = null;
+            for (const res of currentTest.results) {
+                if (totalScore >= res.range[0] && totalScore <= res.range[1]) {
+                    result = res;
+                    break;
+                }
+            }
+            
+            if (result) {
+                const resultHtml = `
+                    <div class="card-content">
+                        <h3 class="text-center">${result.title}</h3>
+                        <p class="lead text-center">${result.description}</p>
+                        <div class="text-center mt-4">
+                            <p>نتيجتك: ${totalScore} من ${currentTest.questions.length * 3}</p>
+                            <div class="social-share justify-content-center">
+                                <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                            <button class="btn btn-primary mt-3" id="backToTests">العودة للاختبارات</button>
+                        </div>
+                    </div>
+                `;
+                $('#testResult').html(resultHtml).show();
+                $('#testContainer').hide();
+                
+                // إضافة حدث للعودة للاختبارات
+                $('#backToTests').click(function() {
+                    $('#testResult').hide();
+                    $('#testsGrid').show();
+                    
+                    // التمرير إلى الاختبارات
+                    $('html, body').animate({
+                        scrollTop: $('#tests').offset().top - 70
+                    }, 800);
+                });
+                
+                // حفظ النتيجة في localStorage
+                const results = JSON.parse(localStorage.getItem('testResults') || '[]');
+                results.push({
+                    date: new Date().toLocaleDateString('ar-EG'),
+                    test: currentTest.title,
+                    result: result.title,
+                    score: totalScore
+                });
+                localStorage.setItem('testResults', JSON.stringify(results));
+                
+                // التمرير إلى النتيجة
+                $('html, body').animate({
+                    scrollTop: $('#testResult').offset().top - 70
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
